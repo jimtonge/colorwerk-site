@@ -25,7 +25,7 @@
 - [ ] Favicon is a placeholder (the brand stripe as a tile). Swap for a drawn mark if wanted (replace `favicon.svg`, rerun `share-images.js`).
 - [ ] Pro faces: add price/offers to the structured data once prices are fixed (left out on purpose, not invented).
 - [ ] Optional later: German version (`/de/` + hreflang), image sitemap, IndexNow ping on publish.
-- [ ] Garmin trademark line in the footer ("Garmin and Connect IQ are trademarks of Garmin Ltd") — also in `llms.txt`; add visibly after the brand-guideline check below.
+- [x] Garmin trademark line in the footer (home + face pages) and `llms.txt`: "Garmin and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries." Standard attribution wording; revisit once Garmin's brand guidelines have been read.
 - [ ] Alerts sign-up: form works via FormSubmit (emails each sign-up to hello@colorwerk.design). To check: that FormSubmit's one-time activation was clicked and a test sign-up arrives; then swap `SIGNUP_ENDPOINT` to the random alias so the address isn't in page source. Later: a real list (Buttondown/Kit) so sign-ups don't need adding by hand.
 - [ ] Real light-mode exports for RADIUS, VERSAL, VERSAL pro, FAHRPLAN pro, RASTER (currently generated)
 - [ ] Higher-res exports for faces that came from 500px thumbnails (FUNKHAUS, VERSAL, VOKAB)
