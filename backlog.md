@@ -7,6 +7,7 @@
 - Transparent watch templates (no flash on mode switch)
 
 ## Open
+- [x] Nav links (Pro Faces / Free Faces) unreadable over the door on wide screens: now a frosted pill matching the day/night toggle (index.html `.nav ul`). Checked 900–2560px, day + night, Chromium + Firefox.
 - [x] **Homepage wall clock broken in Chrome / stalled in Firefox.** Cause: hands were rotated by ~1e10 deg (seconds since 1970 × 6). Browsers do transform maths in 32-bit floats, where that has a step of ~1000deg: Chrome's tick transition jumped to random angles, Firefox only moved every few minutes. Fix: running angle that starts at the real time and only adds forward deltas (`nextAngle` in index.html), so values stay small. Verified in Chromium and real Firefox (old build: Firefox seconds hand frozen at 0°; new build ticks and tracks real time) across minute/hour rollover. Not yet tested: desktop Chrome with GPU compositing (the 32-bit float case), Safari/WebKit.
 - [ ] **ASAP — SEO + AI-discoverability pass (whole site).** Aim: solid, not token.
   - SEO: unique `<title>` + meta description, canonical, one `<h1>` and sane heading order, `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards (needs the social share image below), JSON-LD (Organization/WebSite, SoftwareApplication per face), alt text on all face/watch images, image dimensions + lazy-loading, Core Web Vitals check, `lang`/hreflang (EN/DE?), real `<a href>` links for each face (popups are currently hash-driven and invisible to crawlers).
