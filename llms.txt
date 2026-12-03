@@ -1,0 +1,29 @@
+# colorwerk●
+
+> colorwerk● (also written "colorwerk" or "colorwerk design") is a design studio in Kreuzberg, Berlin, making watch faces for Garmin smartwatches. The faces are published on the Garmin Connect IQ store. There are 12 faces: 8 free and 4 Pro.
+
+Naming: the brand is "colorwerk●" (lower case, with a dot) or "colorwerk design". It is not "Colorwerk Studio". Garmin and Connect IQ are trademarks of Garmin Ltd.
+
+## Pro faces
+- [FOLIO Pro](https://www.colorwerk.design/faces/folio-pro/): FOLIO with a six-slot ring of data around the edge, in digital or analogue. (6 data slots, 14 data points, Digital or analogue, 3 hand styles, Multiple time zones)
+- [VERSAL Pro](https://www.colorwerk.design/faces/versal-pro/): VERSAL with a data system. The time in words, plus up to three data slots underneath. (Time in words, Up to 3 data slots, Optional seconds, 6 languages, 17 accent colours)
+- [FAHRPLAN Pro](https://www.colorwerk.design/faces/fahrplan-pro/): The railway clock with data. Two slots, three hand styles and colours matched to Garmin bands. (2 data slots, 16 data points, 3 hand styles, 12 band colours, Optional seconds)
+- [RASTER Pro](https://www.colorwerk.design/faces/raster-pro/): Everything you asked for in RASTER. A big data slot beside the time for weather, data or a progress ring, up to three slots below, and more ways to lay it out. (Big data slot, 3 data slots, 20 data points, Progress rings, Seconds ring)
+
+## Free faces
+- [FUNKHAUS](https://www.colorwerk.design/faces/funkhaus/): A radio studio clock for the wrist, after the clocks at Funkhaus Nalepastraße on the Spree. (7-segment time, 60-dot seconds ring, Always-on, True-black AMOLED, LCD light mode)
+- [RASTER](https://www.colorwerk.design/faces/raster/): Swiss grid typography after Müller-Brockmann. Big hours and minutes, with date, weather and data locked to the grid. (2 data slots, 13 metrics, Weather, Accent minutes, Multilingual date)
+- [RADIUS](https://www.colorwerk.design/faces/radius/): A simple Swiss analogue dial. Twelve markers, two hands, and an always-on display that looks exactly like the full one. (Analogue, 1 data slot, 4 metrics, Progress ring, Full-power AOD)
+- [VERSAL](https://www.colorwerk.design/faces/versal/): The time in words, set on a modernist grid. (Time in words, AMOLED + MIP layouts, Weather, Dark / light, Accent colours)
+- [VOKAB](https://www.colorwerk.design/faces/vokab/): One German word a day, with its English translation, right on your wrist. (1 word a day, CEFR A1–B1, Nouns, verbs, adjectives, Pick your topics, Skip words)
+- [FOLIO](https://www.colorwerk.design/faces/folio/): Oversized numerals with the presence of a poster. Time first, nothing else in the way. (Oversized digits, 12/24h, Optional date, Accent colours, AMOLED)
+- [FAHRPLAN](https://www.colorwerk.design/faces/fahrplan/): A railway clock after the Swiss and German station dials, with digital time beside it and the loop seconds hand. (Analogue + digital, Loop seconds hand, Date, Light / dark, Accent colours)
+- [LUNAR](https://www.colorwerk.design/faces/lunar/): A large, detailed Moon that follows the real phase, with moonrise and the next full moon. (Live moon phase, Moonrise, Next full moon, Wake animation, Hemisphere aware)
+
+## Site
+- [Home](https://www.colorwerk.design/): overview of all faces, with previews and links to the Connect IQ store
+- [Sitemap](https://www.colorwerk.design/sitemap.xml)
+
+## Elsewhere
+- [Instagram](https://www.instagram.com/colorwerk.design/)
+- [TikTok](https://www.tiktok.com/@colorwerk.design)

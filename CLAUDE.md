@@ -5,13 +5,20 @@ Name: the brand is "colorwerk●" (with the dot) or "colorwerk design" (the doma
 Owner: Jim — designer, not a coder. Works fast and iteratively. Keep changes small, explain in a sentence.
 
 ## Stack
-- Plain static site: `index.html` with all CSS + JS inline, images in `assets/`. No build step, no framework.
+- Plain static site: `index.html` with all CSS + JS inline, images in `assets/`. No framework, no bundler. One small generator (below) writes the SEO files.
 - Hosted on GitHub Pages (serves the repo root; `.nojekyll` stops Jekyll processing).
 - Font: Albert Sans (Google Fonts).
 - Preview locally: `python3 -m http.server` in this folder → http://localhost:8000
 
 ## Page structure (top to bottom)
 hero (photo + live wall clock) → intro → Pro faces (4-up) → Kreuzberg photo band → Free faces (scrolling rail) → alerts sign-up → footer
+
+## SEO / sharing files (generated: don't hand-edit)
+- `python3 tools/build.py` reads `FACES` + the cards in `index.html` and writes `faces/<id>/index.html` (one static page per face), `sitemap.xml`, `llms.txt`, and the JSON-LD block in `index.html` (between the `build:jsonld` markers). Re-run after adding/editing a face; commit the output.
+- `node tools/share-images.js` (site served on :8000) writes `assets/social/*.jpg` (1200×630 link-preview images) and the icons. Re-run when face art changes.
+- Cards on the home page link to `faces/<id>/` and carry `data-face="<id>"`; JS opens the popup on a plain click. Keep both when adding a card.
+- Hand-written: `robots.txt`, `404.html`, `site.webmanifest`, `favicon.svg`, the head tags in `index.html`.
+- Albert Sans is self-hosted (`assets/fonts`); don't re-add Google Fonts.
 
 ## Key files
 - `assets/hero-day.jpg`, `assets/hero-night.jpg` — hero photo, day and night grade. Wall clock is an SVG drawn over it.
