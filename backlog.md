@@ -7,6 +7,11 @@
 - Transparent watch templates (no flash on mode switch)
 
 ## Open
+- [ ] **ASAP — Homepage wall clock broken in Chrome.** Hero SVG clock flicks around in Chrome (badly broken; Chrome is the biggest browser). In Firefox it stalls but is manageable. Fix for both, test in Chromium + Firefox before shipping. Gotcha: clock position is tied to the hero photo via `--wx/--wy/--wf` on `.wall-face`, so don't move that. Still needed: a screen recording of the Chrome behaviour, if easy.
+- [ ] **ASAP — SEO + AI-discoverability pass (whole site).** Aim: solid, not token.
+  - SEO: unique `<title>` + meta description, canonical, one `<h1>` and sane heading order, `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards (needs the social share image below), JSON-LD (Organization/WebSite, SoftwareApplication per face), alt text on all face/watch images, image dimensions + lazy-loading, Core Web Vitals check, `lang`/hreflang (EN/DE?), real `<a href>` links for each face (popups are currently hash-driven and invisible to crawlers).
+  - AI: `llms.txt`, explicit allow rules for AI crawlers in `robots.txt` (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.), face specs/descriptions present in static HTML instead of only in the `FACES` JS object, clear entity facts (studio name, Berlin/Kreuzberg, Garmin Connect IQ, store links).
+  - Depends on: custom domain, favicon + social share image (both already below).
 - [ ] Wire alerts sign-up to a mailing service (Buttondown is simplest)
 - [ ] Real light-mode exports for RADIUS, VERSAL, VERSAL pro, FAHRPLAN pro, RASTER (currently generated)
 - [ ] Higher-res exports for faces that came from 500px thumbnails (FUNKHAUS, VERSAL, VOKAB)
