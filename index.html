@@ -425,7 +425,7 @@ footer .wordmark{height:var(--logo-h)}
 footer nav a{opacity:.85}footer nav a:hover{opacity:1}
 footer nav{display:flex;align-items:center;gap:52px;font-size:14px}
 footer nav .icons{display:flex;gap:18px}
-footer .legal{order:3;flex:0 0 100%;margin:-8px 0 0;font-size:12px;line-height:1.5;opacity:.6} /* trademark attribution: own line under the nav + logo */
+footer .legal{position:absolute;left:calc(var(--stripe-w) + 14px + env(safe-area-inset-left,0px));bottom:16px;margin:0;max-width:calc(100% - 60px);font-size:12px;line-height:1.5;opacity:.6} /* trademark attribution. Out of the flow ON PURPOSE: in the flow it made the footer taller and the logo drifted off the stripe's cyan/pink join (the stripe spans the full footer height, the logo is centred in the row). Phones override below. */
 footer svg{width:20px;height:20px;display:block}
 
 
@@ -538,7 +538,7 @@ html.locked{overflow:hidden}  /* stop the page scrolling behind the open dialog 
 @media (max-width:520px){
   :root{--logo-h:14px;--nav-pad:18px}
   /* phone: logo row goes on top, links below with clear air between; the stripe runs the full footer height */
-  footer .legal{margin-top:-20px} /* the phone row-gap is 40px: pull the line closer to the links */
+  footer .legal{position:static;order:3;flex:0 0 100%;max-width:none;margin-top:-20px} /* phone: back in the flow, under the links (row-gap is 40px, so pull it closer) */
   footer .logo{order:-1;width:100%;justify-content:flex-start;margin-left:0} /* shares the left edge with the links and the page text */
   footer .wrap{row-gap:40px;padding-block:44px}
   .nav ul{display:none} /* phone: menu lives in the footer; the floating day/night toggle takes this slot */

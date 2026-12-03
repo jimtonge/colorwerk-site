@@ -92,11 +92,11 @@ footer nav a{opacity:.85}
 footer nav a:hover{opacity:1}
 footer nav{display:flex;align-items:center;gap:52px;font-size:14px}
 footer nav .icons{display:flex;gap:18px}
-footer .legal{order:3;flex:0 0 100%;margin:-8px 0 0;font-size:12px;line-height:1.5;opacity:.6}
+footer .legal{position:absolute;left:calc(var(--stripe-w) + 14px + env(safe-area-inset-left,0px));bottom:16px;margin:0;max-width:calc(100% - 60px);font-size:12px;line-height:1.5;opacity:.6}
 footer svg{width:20px;height:20px;display:block}
 @media (max-width:860px){footer nav{gap:28px}}
 @media (max-width:520px){:root{--logo-h:14px;--nav-pad:18px}
-footer .legal{margin-top:-20px}
+footer .legal{position:static;order:3;flex:0 0 100%;max-width:none;margin-top:-20px}
 footer .logo{order:-1;width:100%;justify-content:flex-start;margin-left:0}
 footer .wrap{row-gap:40px;padding-block:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
