@@ -1,6 +1,7 @@
 # colorwerk● website
 
 Marketing site for colorwerk●, a Kreuzberg (Berlin) studio making Garmin Connect IQ watch faces.
+Name: the brand is "colorwerk●" (with the dot) or "colorwerk design" (the domain). Never "Colorwerk Studio" — use this in titles, meta tags, schema and share cards.
 Owner: Jim — designer, not a coder. Works fast and iteratively. Keep changes small, explain in a sentence.
 
 ## Stack
