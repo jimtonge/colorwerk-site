@@ -12,6 +12,7 @@
   - SEO: unique `<title>` + meta description, canonical, one `<h1>` and sane heading order, `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards (needs the social share image below), JSON-LD (Organization/WebSite, SoftwareApplication per face), alt text on all face/watch images, image dimensions + lazy-loading, Core Web Vitals check, `lang`/hreflang (EN/DE?), real `<a href>` links for each face (popups are currently hash-driven and invisible to crawlers).
   - AI: `llms.txt`, explicit allow rules for AI crawlers in `robots.txt` (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.), face specs/descriptions present in static HTML instead of only in the `FACES` JS object, clear entity facts (studio name, Berlin/Kreuzberg, Garmin Connect IQ, store links).
   - Depends on: custom domain, favicon + social share image (both already below).
+  - Tidy: popup image `#fm-img` ships with no `src` until a face opens (empty-src img is invalid markup; set it from JS only, or use a 1×1 placeholder).
 - [ ] **ASAP — Social sharing / link previews.** Links to the site (and to individual faces) should unfurl nicely everywhere: iMessage, WhatsApp, Slack, Instagram DMs, X, LinkedIn, Facebook, Bluesky, Mastodon, Discord.
   - Open Graph + Twitter Card tags (`og:title/description/image/url/type/site_name/locale`, `twitter:card=summary_large_image`), with `og:image:width/height/alt`.
   - Share image 1200×630 (hero-based, brand-led), plus per-face share images (face on watch template) so each face link has its own preview.
