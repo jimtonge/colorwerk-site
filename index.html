@@ -726,13 +726,23 @@ let clockTimer = null, lastSec = null;
 })();
 // both clocks (photo wall clock + big dial) share one tick; each id pair is [big dial, wall clock]
 function setHand(id, deg, anim){ [id, id.replace('h-', 'w-')].forEach(x => { const el = $(x); if(!el) return; el.classList.toggle('no-anim', !anim); el.style.transform = 'rotate(' + deg + 'deg)'; }); }
+// Hand angles must stay SMALL. We used to feed rotate() the seconds since 1970 ×6 (~1e10 deg); browsers do transform and
+// transition maths in 32-bit floats, where 1e10 has a step of ~1000deg — so Chrome's tick transition jumped to random
+// angles (flicking) and Firefox only moved every few minutes (stalled). Instead: keep a running angle that starts at the
+// real time and only ever adds the forward delta, so 59→0 still carries on clockwise (no spin back) but the number stays tiny.
+const handAngle = {};
+function nextAngle(id, target, allowBack){
+  const prev = handAngle[id];
+  if(prev === undefined) return (handAngle[id] = target);
+  let delta = (((target - prev) % 360) + 360) % 360;
+  if(allowBack && delta > 180) delta -= 360;   // min/hr: a hair behind (clock jitter) must not spin a full turn
+  return (handAngle[id] = prev + delta);
+}
 function tick(first){
-  const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s/60, h = (d.getHours() % 12) + m/60;
-  // cumulative seconds angle so 59→0 keeps moving forward instead of spinning back
-  const total = Math.floor(Date.now()/1000);
-  setHand('h-sec', total * 6, !first);
-  setHand('h-min', (Math.floor(Date.now()/60000)) * 6 + (s/60)*6, !first);
-  setHand('h-hr', Math.floor(Date.now()/3600000 - d.getTimezoneOffset()/60) * 30 + (m/60)*30, !first);
+  const d = new Date(), sec = d.getSeconds(), min = d.getMinutes() + sec/60, hr = (d.getHours() % 12) + min/60;
+  setHand('h-sec', nextAngle('h-sec', sec * 6, false), !first);
+  setHand('h-min', nextAngle('h-min', min * 6, true), !first);
+  setHand('h-hr', nextAngle('h-hr', hr * 30, true), !first);
 }
 function startClock(){ if(clockTimer) return; tick(true); const align = 1000 - (Date.now() % 1000);
   clockTimer = setTimeout(function loop(){ tick(false); clockTimer = setTimeout(loop, 1000 - (Date.now() % 1000)); }, align); }
