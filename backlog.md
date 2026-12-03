@@ -12,6 +12,13 @@
   - SEO: unique `<title>` + meta description, canonical, one `<h1>` and sane heading order, `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards (needs the social share image below), JSON-LD (Organization/WebSite, SoftwareApplication per face), alt text on all face/watch images, image dimensions + lazy-loading, Core Web Vitals check, `lang`/hreflang (EN/DE?), real `<a href>` links for each face (popups are currently hash-driven and invisible to crawlers).
   - AI: `llms.txt`, explicit allow rules for AI crawlers in `robots.txt` (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.), face specs/descriptions present in static HTML instead of only in the `FACES` JS object, clear entity facts (studio name, Berlin/Kreuzberg, Garmin Connect IQ, store links).
   - Depends on: custom domain, favicon + social share image (both already below).
+- [ ] **ASAP — Social sharing / link previews.** Links to the site (and to individual faces) should unfurl nicely everywhere: iMessage, WhatsApp, Slack, Instagram DMs, X, LinkedIn, Facebook, Bluesky, Mastodon, Discord.
+  - Open Graph + Twitter Card tags (`og:title/description/image/url/type/site_name/locale`, `twitter:card=summary_large_image`), with `og:image:width/height/alt`.
+  - Share image 1200×630 (hero-based, brand-led), plus per-face share images (face on watch template) so each face link has its own preview.
+  - Per-face previews need real URLs: popups are hash-driven (`#name`) and the static host can't vary meta tags per hash, so this needs per-face pages (e.g. `/faces/lunar/`) or a share-specific path. Decide approach.
+  - Hand-written descriptions: site-level (~155 chars) and one per face, in Jim's voice. Draft for approval, don't invent specs.
+  - Favicon set: `favicon.ico`, SVG, `apple-touch-icon` 180px, `site.webmanifest`, `theme-color` (day/night).
+  - Test with Facebook Sharing Debugger, LinkedIn Post Inspector, Bluesky/Slack/WhatsApp paste. Note: platforms cache previews, so get the tags right before launch.
 - [ ] Wire alerts sign-up to a mailing service (Buttondown is simplest)
 - [ ] Real light-mode exports for RADIUS, VERSAL, VERSAL pro, FAHRPLAN pro, RASTER (currently generated)
 - [ ] Higher-res exports for faces that came from 500px thumbnails (FUNKHAUS, VERSAL, VOKAB)
