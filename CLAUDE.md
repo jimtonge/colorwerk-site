@@ -40,6 +40,6 @@ hero (photo + live wall clock) → intro → Pro faces (4-up) → Kreuzberg phot
 ## Gotchas
 - Wall clock geometry is tied to the hero photo size (1567×1004): `--wx/--wy/--wf` on `.wall-face`. New hero photo = re-place the clock.
 - Free faces render 6.5% smaller than Pro (`.tpl[data-tpl="free-black"] + .screen`) for a thicker black border.
-- Alerts sign-up is NOT wired to a mailing service yet — shows "Sign-up opens soon." Swap the submit handler for Buttondown/Mailchimp/Kit.
+- Alerts sign-up posts to FormSubmit (`SIGNUP_ENDPOINT` in index.html), which emails each address to hello@colorwerk.design; there is no mailing list/auto-send yet. FormSubmit needs a one-time activation click from that inbox, and the real address is still in the page source (swap for the alias FormSubmit gives). Move to Buttondown/Kit when a real list is wanted.
 - Generated light modes (not Jim's exports): radius, versal, versal-pro, fahrplan-pro, raster. Replace with real exports when available.
 - Garmin product photos are used for the device templates — check Garmin brand guidelines before launch.

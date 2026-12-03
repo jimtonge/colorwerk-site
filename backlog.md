@@ -26,7 +26,7 @@
 - [ ] Pro faces: add price/offers to the structured data once prices are fixed (left out on purpose, not invented).
 - [ ] Optional later: German version (`/de/` + hreflang), image sitemap, IndexNow ping on publish.
 - [ ] Garmin trademark line in the footer ("Garmin and Connect IQ are trademarks of Garmin Ltd") — also in `llms.txt`; add visibly after the brand-guideline check below.
-- [ ] Wire alerts sign-up to a mailing service (Buttondown is simplest)
+- [ ] Alerts sign-up: form works via FormSubmit (emails each sign-up to hello@colorwerk.design). To check: that FormSubmit's one-time activation was clicked and a test sign-up arrives; then swap `SIGNUP_ENDPOINT` to the random alias so the address isn't in page source. Later: a real list (Buttondown/Kit) so sign-ups don't need adding by hand.
 - [ ] Real light-mode exports for RADIUS, VERSAL, VERSAL pro, FAHRPLAN pro, RASTER (currently generated)
 - [ ] Higher-res exports for faces that came from 500px thumbnails (FUNKHAUS, VERSAL, VOKAB)
 - [ ] Studio page / section content
