@@ -7,7 +7,7 @@
 - Transparent watch templates (no flash on mode switch)
 
 ## Open
-- [x] Nav links (Pro Faces / Free Faces) unreadable over the door on wide screens: now a frosted pill matching the day/night toggle (index.html `.nav ul`). Checked 900–2560px, day + night, Chromium + Firefox.
+- [x] Nav links (Pro Faces / Free Faces) unreadable over the door on wide screens: now two separate translucent (~55%) frosted pills matching the day/night toggle (index.html `.nav ul`). Checked 900–2560px, day + night, Chromium + Firefox.
 - [x] **Homepage wall clock broken in Chrome / stalled in Firefox.** Cause: hands were rotated by ~1e10 deg (seconds since 1970 × 6). Browsers do transform maths in 32-bit floats, where that has a step of ~1000deg: Chrome's tick transition jumped to random angles, Firefox only moved every few minutes. Fix: running angle that starts at the real time and only adds forward deltas (`nextAngle` in index.html), so values stay small. Verified in Chromium and real Firefox (old build: Firefox seconds hand frozen at 0°; new build ticks and tracks real time) across minute/hour rollover. Not yet tested: desktop Chrome with GPU compositing (the 32-bit float case), Safari/WebKit.
 - [x] Popups on phones: the Connect IQ button is now a bar pinned to the bottom of the sheet (`.fm-getw`, sticky), always on screen; it used to start ~140px below the fold. Desktop/tablet popups unchanged. Button has a resting shadow and a pressed state (sinks + shrinks); hover lift is mouse-only. Checked in Chromium + Firefox, long and short popups, night mode.
 - [x] **SEO + AI-discoverability pass (done, on branch `seo-ai`).** What shipped:

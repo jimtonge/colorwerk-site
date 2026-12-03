@@ -101,8 +101,9 @@ footer .wrap{row-gap:40px;padding-block:44px}}
 
 .top{display:flex;align-items:center;justify-content:space-between;padding-block:var(--nav-pad);padding-left:calc(var(--stripe-w) + 14px);padding-right:max(24px,env(safe-area-inset-right,0px));position:relative}
 .top::before{content:"";position:absolute;top:0;left:0;width:var(--stripe-w);height:calc(2 * var(--nav-pad) + var(--logo-h));background:linear-gradient(var(--cw-orange) 0 25%,var(--cw-cyan) 0 50%,var(--cw-pink) 0 75%,var(--cw-black) 0)}
-.top ul{list-style:none;display:flex;gap:26px;margin:0;padding:1px 16px;font-size:14px;line-height:20px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:999px}
-.top ul a{opacity:.92}.top ul a:hover{opacity:1}
+.top ul{list-style:none;display:flex;gap:8px;margin:0;padding:0;font-size:14px;position:relative;top:0}
+.top ul a{display:block;line-height:20px;padding:1px 16px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;background:color-mix(in srgb,var(--paper) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .25s,border-color .25s}
+.top ul a:hover{background:color-mix(in srgb,var(--paper) 82%,transparent);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-top:28px}
 .crumbs a:hover{text-decoration:underline}.crumbs span{opacity:.6;margin:0 .5em}
 .fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(32px,5vw,72px)}

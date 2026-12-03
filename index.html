@@ -235,12 +235,14 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 /* 4-colour brand stripe, bleeding off the far left of the masthead (lifted from the logo card) */
 .hero::after{z-index:3;content:"";position:absolute;top:0;left:0;width:var(--stripe-w);height:calc(2 * var(--nav-pad) + var(--logo-h)); /* full nav-bar height, so the cyan/pink join lands on the logo midline */background:linear-gradient(var(--cw-orange) 0 25%,var(--cw-cyan) 0 50%,var(--cw-pink) 0 75%,var(--cw-black) 0)}  /* no extra nav padding: the 24px gutter already clears the stripe and keeps the logo aligned with the headline */
 .nav ul{margin-right:84px !important;list-style:none;display:flex;align-items:center;gap:32px;margin:0;padding:0;font-size:14px;line-height:var(--logo-h)} /* line-height = logo height keeps the row exactly logo-tall */
-/* Frosted pill, same recipe as .mode: on very wide screens the photo crop puts these links over the door frame, where bare dark text is unreadable.
-   line-height 20 + 1px padding + 1px border = 24px tall, the same as the day/night toggle beside it. Day = light pill, night = dark pill (tokens flip). */
-.nav ul{position:relative;top:-3px /* the fixed toggle sits 3px above the nav row's centre; match it */;line-height:20px;padding:1px 16px;gap:26px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:999px;
-  background:color-mix(in srgb,var(--paper) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background-color .4s,color .4s,border-color .4s}
-.nav ul a{opacity:.92;transition:opacity .2s}
-.nav ul a:hover{opacity:1}
+/* Two separate translucent pills (one per link), same frosted recipe as .mode. On very wide screens the photo crop puts the links over
+   the door frame, where bare dark text is unreadable. line-height 20 + 1px padding + 1px border = 24px tall, same as the day/night toggle.
+   Day = light glass, night = dark glass (the tokens flip). The fill is ~55% so the photo shows through; hover firms it up. */
+.nav ul{position:relative;top:-3px /* the fixed toggle sits 3px above the nav row's centre; match it */;gap:8px}
+.nav ul a{display:block;line-height:20px;padding:1px 16px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;
+  background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background-color .25s,color .4s,border-color .25s}
+.nav ul a:hover{background:color-mix(in srgb,var(--paper) 82%,transparent);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .mode{position:fixed;z-index:40;top:calc(var(--nav-pad) - 3px + env(safe-area-inset-top,0px));right:max(24px,env(safe-area-inset-right,0px));
   display:flex;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:999px;padding:2px;color:var(--ink);
   background:color-mix(in srgb,var(--paper) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -516,7 +518,7 @@ html.locked{overflow:hidden}  /* stop the page scrolling behind the open dialog 
 @media (prefers-reduced-motion:reduce){.fm[open]{animation:none}}
 
 @media (max-width:860px){
-  .nav ul{gap:24px}
+  .nav ul{gap:8px}
   .faces{grid-template-columns:repeat(2,1fr);row-gap:44px}
   /* undo the 4-up row rules, then apply them per row of 2 */
   .face,.face:nth-child(4n+1),.face:nth-child(4n){border-left:1px solid var(--hair);padding-left:22px;padding-right:22px}
