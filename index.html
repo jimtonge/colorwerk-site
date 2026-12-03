@@ -475,8 +475,10 @@ html.locked{overflow:hidden}  /* stop the page scrolling behind the open dialog 
 .fm-get .ciq{height:52px;width:auto;display:block;border-radius:9px;transition:transform .2s ease,box-shadow .2s ease}
 .fm-get .ciq-w{display:none}
 
-.fm-get:not(.is-soon):hover .ciq{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22)}
-.fm-get:not(.is-soon):active .ciq{transform:translateY(0);box-shadow:0 2px 6px rgba(0,0,0,.22)}
+/* looks pressable: resting shadow, lifts on hover (mouse only: on phones :hover sticks after a tap), sinks when pressed */
+.fm-get:not(.is-soon) .ciq{box-shadow:0 4px 12px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.2)}
+@media (hover:hover){.fm-get:not(.is-soon):hover .ciq{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.26),0 2px 4px rgba(0,0,0,.2)}}
+.fm-get:not(.is-soon):active .ciq{transform:translateY(2px) scale(.97);box-shadow:0 1px 2px rgba(0,0,0,.3);transition-duration:.08s}
 .fm-get:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .fm-get-note{font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
 .fm-get-note:empty{display:none}
@@ -993,6 +995,9 @@ $('alerts-form').addEventListener('submit', async e => {
     msg.textContent = "Couldn't save that just now. Please try again, or email hello@colorwerk.design.";
   } finally { btn.disabled = false; }
 });
+
+// iOS Safari only shows :active (the pressed look on the store button) if some touch listener exists on the page
+document.addEventListener('touchstart', function(){}, {passive:true});
 
 // open straight to a face if the link carries its #name
 const startFace = location.hash.slice(1);
